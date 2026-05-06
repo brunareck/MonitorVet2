@@ -1,4 +1,4 @@
-const API_URL = `${process.env.REACT_APP_ENDERECO_API}` || "http://localhost:3002";
+const API_URL = `${process.env.REACT_APP_ENDERECO_API}` || "https://monitorvet2.onrender.com";
 
 const api = {
   get: (path) =>
