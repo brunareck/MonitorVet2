@@ -1,0 +1,17 @@
+0000000000000000000000000000000000000000 c1a1e5df1fd8659d4f4cf4e763b44a3072e9f75c Bruna C Reck <bruna.cr65@gmail.com> 1778033065 -0300	commit (initial): Projeto finalizado
+c1a1e5df1fd8659d4f4cf4e763b44a3072e9f75c 0000000000000000000000000000000000000000 Bruna C Reck <bruna.cr65@gmail.com> 1778033174 -0300	Branch: renamed refs/heads/master to refs/heads/main
+0000000000000000000000000000000000000000 c1a1e5df1fd8659d4f4cf4e763b44a3072e9f75c Bruna C Reck <bruna.cr65@gmail.com> 1778033174 -0300	Branch: renamed refs/heads/master to refs/heads/main
+c1a1e5df1fd8659d4f4cf4e763b44a3072e9f75c 47000147fba5cee86740094d5d2499875c73fa76 Bruna C Reck <bruna.cr65@gmail.com> 1778039652 -0300	commit: Ajustado serviceWorkerRegistration
+47000147fba5cee86740094d5d2499875c73fa76 c66c6c0331e550de3afad7d2d5735eff34d38be4 Bruna C Reck <bruna.cr65@gmail.com> 1778040687 -0300	commit: Ajustado função onClose no useEffect
+c66c6c0331e550de3afad7d2d5735eff34d38be4 d577098c0af5d6b3ffaa67e97c24c86de867d601 Bruna C Reck <bruna.cr65@gmail.com> 1778040871 -0300	commit: Removido arquivo indevido
+d577098c0af5d6b3ffaa67e97c24c86de867d601 05d256bba7e0654f269f925435398b61718fd3c4 Bruna C Reck <bruna.cr65@gmail.com> 1778065934 -0300	commit: Ajuste da variável
+05d256bba7e0654f269f925435398b61718fd3c4 23bfd8b7f96accf5383dace6f053d2a14bdd45df Bruna C Reck <bruna.cr65@gmail.com> 1778069056 -0300	commit: Removido comentários
+23bfd8b7f96accf5383dace6f053d2a14bdd45df db0215399dd05db77f0b67a25f3bc96a98db1cd5 Bruna C Reck <bruna.cr65@gmail.com> 1778069073 -0300	commit: Ajustado link da api
+db0215399dd05db77f0b67a25f3bc96a98db1cd5 db0215399dd05db77f0b67a25f3bc96a98db1cd5 Bruna C Reck <bruna.cr65@gmail.com> 1778069710 -0300	checkout: moving from main to ajustes
+db0215399dd05db77f0b67a25f3bc96a98db1cd5 5c2c5433059f6893e2a5273c86dd9141dee56280 Bruna C Reck <bruna.cr65@gmail.com> 1778070579 -0300	commit: Ajustes
+5c2c5433059f6893e2a5273c86dd9141dee56280 df3529f3d2c4a3b2865212a67693b069562d38fb Bruna C Reck <bruna.cr65@gmail.com> 1778070615 -0300	commit: Ajustes
+df3529f3d2c4a3b2865212a67693b069562d38fb 66010e826f542983377d7576fa2938c1319fc05c Bruna C Reck <bruna.cr65@gmail.com> 1778071031 -0300	commit: Ajustado
+66010e826f542983377d7576fa2938c1319fc05c db0215399dd05db77f0b67a25f3bc96a98db1cd5 Bruna C Reck <bruna.cr65@gmail.com> 1778073373 -0300	checkout: moving from ajustes to main
+db0215399dd05db77f0b67a25f3bc96a98db1cd5 66010e826f542983377d7576fa2938c1319fc05c Bruna C Reck <bruna.cr65@gmail.com> 1778073895 -0300	checkout: moving from main to ajustes
+66010e826f542983377d7576fa2938c1319fc05c db0215399dd05db77f0b67a25f3bc96a98db1cd5 Bruna C Reck <bruna.cr65@gmail.com> 1778073900 -0300	checkout: moving from ajustes to main
+db0215399dd05db77f0b67a25f3bc96a98db1cd5 db0215399dd05db77f0b67a25f3bc96a98db1cd5 Bruna C Reck <bruna.cr65@gmail.com> 1778073905 -0300	checkout: moving from main to main
