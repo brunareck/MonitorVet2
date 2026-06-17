@@ -25,6 +25,15 @@ CREATE TABLE historico_saude (
    FOREIGN KEY (medicamento_id) REFERENCES medicamentos(id) ON DELETE CASCADE
 );
 
+CREATE TABLE usuarios (
+   email VARCHAR (50) NOT NULL PRIMARY KEY,
+   senha VARCHAR (20) NOT NULL,
+   tipo CHAR (1) NOT NULL,
+   CHECK (tipo = 'A' OR tipo = 'U'),
+   telefone VARCHAR (14) NOT NULL,
+   nome VARCHAR (50) NOT NULL
+);
+
 -- Dados de exemplo
 INSERT INTO pets (nome, especie, idade) VALUES 
   ('Meg', 'Cachorro', 3),
@@ -40,3 +49,6 @@ INSERT INTO historico_saude (descricao, data, pet_id, medicamento_id, dosagem) V
   ('Polivalente', '2026-03-17', 3, 2, 1),
   ('Vermivet', '2026-04-02', 1, 1, 1),
   ('Nexgard', '2026-04-12', 2, 3, 1);
+
+  INSERT INTO usuarios (email, senha, tipo, telefone, nome) VALUES 
+  ('bruna@monitorvet.com', 'senha123', 'A', '11987654321', 'Bruna');
