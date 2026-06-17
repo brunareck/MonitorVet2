@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import api from "../services/api";
 import { Btn, Card, Tag, Field, Loader, Empty, Modal, PageHeader, inputStyle } from "../components/UI";
+import { isAdmin } from "../seguranca/Autenticacao";
+
 
 const emptyForm = { descricao: "", data: "", pet_id: "", medicamento_id: "", dosagem: "" };
 
@@ -42,10 +44,11 @@ export default function HistoricoPage({ toast }) {
     setForm({
       descricao: h.descricao,
       data: h.data ? h.data.substring(0, 10) : "",
-      pet_id: String(h.pet_id),
-      medicamento_id: String(h.medicamento_id),
+      pet_id: h.pet_id ? String(h.pet_id) : "",
+      medicamento_id: h.medicamento_id ? String(h.medicamento_id) : "",
       dosagem: String(h.dosagem),
     });
+
     setModal(h);
   };
 
@@ -82,7 +85,7 @@ export default function HistoricoPage({ toast }) {
 
   return (
     <>
-      <PageHeader title= "Histórico de Saúde" onAdd={openAdd}/>
+      <PageHeader title="Histórico de Saúde" onAdd={openAdd} />
       {loading ? <Loader /> : (
         <div style={{ display: "grid", gap: 12 }}>
           {hist.length === 0 && <Empty msg="Nenhum registro no histórico." />}
@@ -102,7 +105,15 @@ export default function HistoricoPage({ toast }) {
                 </div>
                 <div style={{ display: "flex", gap: 8, marginLeft: 12 }}>
                   <Btn small color="#f77f00" onClick={() => openEdit(h)}><i className="bi bi-pencil"></i></Btn>
-                  <Btn small color="#d62828" onClick={() => remove(h.id, h.nome)}><i className="bi bi-trash3"></i></Btn>
+                  {isAdmin() && (
+                    <Btn
+                      small
+                      color="#d62828"
+                      onClick={() => remove(h.id)}
+                    >
+                      <i className="bi bi-trash3"></i>
+                    </Btn>
+                  )}
                 </div>
               </div>
             </Card>
@@ -124,13 +135,13 @@ export default function HistoricoPage({ toast }) {
           <Field label="Pet">
             <select style={inputStyle} value={form.pet_id} onChange={set("pet_id")}>
               <option value="">Selecione o pet</option>
-              {pets.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
+              {pets.map((p) => (<option key={p.id} value={String(p.id)}>{p.nome}</option>))}
             </select>
           </Field>
           <Field label="Medicamento">
             <select style={inputStyle} value={form.medicamento_id} onChange={set("medicamento_id")}>
               <option value="">Selecione o medicamento</option>
-              {meds.map((m) => <option key={m.id} value={m.id}>{m.nome_remedio}</option>)}
+              {meds.map((m) => <option key={m.id} value={String(m.id)}>{m.nome_remedio}</option>)}
             </select>
           </Field>
           <Field label="Dosagem (ml)">

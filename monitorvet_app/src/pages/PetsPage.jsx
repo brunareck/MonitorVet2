@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import api from "../services/api";
 import { Btn, Card, Tag, Field, Loader, Empty, Modal, PageHeader, inputStyle } from "../components/UI";
+import { isAdmin } from "../seguranca/Autenticacao";
 
 const ESPECIES = ["Cachorro", "Gato", "Ave", "Coelho", "Réptil", "Peixe", "Outro"];
 
@@ -73,9 +74,20 @@ export default function PetsPage({ toast }) {
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 8 }}>
-                  <Btn small color="#f77f00" onClick={() => openEdit(p)}><i className="bi bi-pencil"></i></Btn>
-                  <Btn small color="#d62828" onClick={() => remove(p.id, p.nome)}><i className="bi bi-trash3"></i></Btn>
-                </div>
+  <Btn small color="#f77f00" onClick={() => openEdit(p)}>
+    <i className="bi bi-pencil"></i>
+  </Btn>
+
+  {isAdmin() && (
+    <Btn
+      small
+      color="#d62828"
+      onClick={() => remove(p.id, p.nome)}
+    >
+      <i className="bi bi-trash3"></i>
+    </Btn>
+  )}
+</div>
               </div>
             </Card>
           ))}

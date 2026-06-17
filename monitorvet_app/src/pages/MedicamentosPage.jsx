@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import api from "../services/api";
 import { Btn, Card, Field, Loader, Empty, Modal, PageHeader, inputStyle } from "../components/UI";
+import { isAdmin } from "../seguranca/Autenticacao";
+
 
 export default function MedicamentosPage({ toast }) {
   const [meds, setMeds] = useState([]);
@@ -49,28 +51,37 @@ export default function MedicamentosPage({ toast }) {
     else toast(r.message, "error");
   };
 
-return (
-      <>
-      <PageHeader title= "Medicamentos" onAdd={openAdd}/>
+  return (
+    <>
+      <PageHeader title="Medicamentos" onAdd={openAdd} />
 
-    {loading ? <Loader /> : (
-      <div style={{ display: "grid", gap: 12 }}>
-        {meds.length === 0 && <Empty msg="Nenhum medicamento cadastrado." />}
-        {meds.map((m) => (
-          <Card key={m.id}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div style={{ fontWeight: 700, fontSize: 16, color: "#1a1a2e" }}>
-                {m.nome_remedio}
+      {loading ? <Loader /> : (
+        <div style={{ display: "grid", gap: 12 }}>
+          {meds.length === 0 && <Empty msg="Nenhum medicamento cadastrado." />}
+          {meds.map((m) => (
+            <Card key={m.id}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ fontWeight: 700, fontSize: 16, color: "#1a1a2e" }}>
+                  {m.nome_remedio}
+                </div>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <Btn small color="#f77f00" onClick={() => openEdit(m)}><i className="bi bi-pencil"></i></Btn>
+
+                  {isAdmin() && (
+                    <Btn
+                      small
+                      color="#d62828"
+                      onClick={() => remove(m.id, m.nome_remedio)}
+                    >
+                      <i className="bi bi-trash3"></i>
+                    </Btn>
+                  )}
+                </div>
               </div>
-              <div style={{ display: "flex", gap: 8 }}>
-                <Btn small color="#f77f00" onClick={() => openEdit(m)}><i className="bi bi-pencil"></i></Btn>
-                <Btn small color="#d62828" onClick={() => remove(m.id, m.nome_remedio)}><i className="bi bi-trash3"></i></Btn>
-              </div>
-            </div>
-          </Card>
-        ))}
-      </div>
-    )}
+            </Card>
+          ))}
+        </div>
+      )}
 
       {modal !== null && (
         <Modal
@@ -92,6 +103,6 @@ return (
         </Modal>
       )}
     </>
-);
+  );
 
 }
